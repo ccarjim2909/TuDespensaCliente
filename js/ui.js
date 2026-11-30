@@ -6,7 +6,7 @@ function obtenerNombreCategoria(categorias, categoriaId) {
       return categoriaActual.nombre;
     }
   }
-  return "Sin categoría";
+  return "Sin categoría"; 
 }
 
 function renderizarListadoAlimentos(contenedor, alimentos, categorias, panelDetalle) {

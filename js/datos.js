@@ -96,5 +96,32 @@ const alimentos = [
     caducidad: '2027-09-01',
     ubicacion: 'Despensa',
     notas: 'Botella de cristal oscuro.'
+  },
+  {
+    id: 11,
+    nombre: 'Zanahorias',
+    categoriaId: 2,
+    cantidad: '3 unidades',
+    caducidad: '2026-11-28',
+    ubicacion: 'Nevera',
+    notas: 'Zanahorias de huerto'
+  },
+  {
+    id: 12,
+    nombre: 'Macarrones',
+    categoriaId: 4,
+    cantidad: '1 paquete (500g)',
+    caducidad: '2027-05-15',
+    ubicacion: 'Despensa',
+    notas: 'Pasta de trigo duro.'
+  },
+  {
+    id: 13,
+    nombre: 'Atún en lata',
+    categoriaId: 5,
+    cantidad: '3 latas',
+    caducidad: '2028-04-10',
+    ubicacion: 'Despensa',
+    notas: 'Atún claro en aceite de oliva'
   }
 ];
