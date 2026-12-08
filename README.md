@@ -13,10 +13,39 @@ Funcionalidades divididas en piezas incrementales y ordenadas por prioridad de i
 | **1 (Sprint 1)** | **Estructura, navegación y datos base** | Menú funcional entre vistas, módulo de datos con categorías, alimentos y recetas (≥10 registros) y configuración de ESLint sin errores. | Completado |
 | **2 (Sprint 1)** | **Listado dinámico y vista de detalle** | Renderizado dinámico desde JS del catálogo de alimentos/recetas y apertura de ficha detallada al pulsar sobre un elemento. | Completado |
 | **3 (Sprint 2)** | **Formularios, validación y persistencia (`localStorage` y Cookies)** | Capa de acceso a datos (`almacen.js`), módulo de validación (`validacion.js`), CRUD completo de usuarios en `Registro`, formulario de soporte con cookies en `Contacto` y confirmación con `<dialog>`. | Completado |
-| **4 (Sprint 3)** | **Búsqueda y filtrado por categoría** | Filtro reactivo en tiempo real por nombre de ingrediente y por categoría (Lácteos, Verduras, Despensa, etc.). | Pendiente |
-| **5 (Sprint 3)** | **Alta y baja de stock con validación** | Formulario para añadir nuevos alimentos al inventario con validación de campos, control de duplicados y eliminación de stock en `localStorage`. | Pendiente |
+| **4 (Sprint 3)** | **Búsqueda y filtrado por categoría** | Filtro reactivo en tiempo real por nombre de ingrediente y por categoría (Lácteos, Verduras, Despensa, etc.). | Completado |
+| **5 (Sprint 3)** | **Alta y baja de stock con validación** | Formulario para añadir nuevos alimentos al inventario con validación de campos, control de duplicados y eliminación de stock en la API falsa. | Completado |
 | **6 (Sprint 4)** | **Motor de sugerencia de recetas** | Cruce dinámico entre los ingredientes disponibles en stock y los ingredientes requeridos por cada receta. | Pendiente |
-| **7 (Sprint 5)** | **Consumo de API externa y autenticación** | Conexión asíncrona (`fetch`) para carga de datos/recetas y gestión de sesión simulada en `Acceso`. | Pendiente |
+| **7 (Sprint 4)** | **Consumo de API externa y autenticación** | Conexión asíncrona (`fetch`) para carga de datos/recetas y gestión de sesión simulada en `Acceso`. | Completado |
+
+## Puesta en marcha
+
+Sigue estos pasos para arrancar el proyecto en local:
+
+1. **Instala las dependencias** (una sola vez):
+
+   ```bash
+   npm install
+   ```
+
+   Esto instalará `json-server` como dependencia de desarrollo junto con ESLint y sus plugins.
+
+2. **Levanta la API falsa** en una terminal:
+
+   ```bash
+   npm run api
+   ```
+
+   Esto arranca `json-server` observando `db.json` en `http://localhost:3000`. Los endpoints disponibles son `/categorias`, `/alimentos`, `/usuarios` y `/mensajes`.
+
+3. **Abre la aplicación web** con Live Server (u otro servidor estático) en otra terminal o ventana:
+
+   - Si usas la extensión **Live Server** de VS Code: haz clic en "Go Live" desde el editor.
+   - O sirve la carpeta con cualquier servidor estático (por ejemplo, `npx serve .` o `python -m http.server`).
+
+   Luego abre `http://localhost:5500` (o el puerto que use tu servidor estático) y navega por las vistas: Inicio, Mi Inventario, Acceso, Registro, Contacto y Recetas.
+
+   > ⚠️ Abre `index.html` a través de un servidor HTTP, no directamente como archivo (`file://`), para que las peticiones `fetch` a `http://localhost:3000` funcionen correctamente.
 
 ---
 
@@ -78,6 +107,8 @@ Funcionalidades divididas en piezas incrementales y ordenadas por prioridad de i
 ├── acceso.html         # Inicio de sesión
 ├── registro.html       # Registro y gestión CRUD de usuarios
 ├── contacto.html       # Soporte, sugerencias y mensajes enviados
+├── ayuda.txt           # Guía de conservación de alimentos (cargada en Inicio)
+├── db.json             # Base de datos de la API falsa (json-server)
 ├── css/
 │   └── main.css        # Estilos compilados
 ├── scss/               # Arquitectura ITCSS + BEM
@@ -88,16 +119,18 @@ Funcionalidades divididas en piezas incrementales y ordenadas por prioridad de i
 │   ├── tools/           
 │   └── main.scss         
 ├── js/
-│   ├── almacen.js      # Capa de persistencia sobre localStorage
+│   ├── almacen.js      # Capa de acceso a datos con fetch contra json-server
 │   ├── validacion.js   # Funciones de validación de formularios
-│   ├── datos.js        # Entidades base (categorías y alimentos)
 │   ├── ui.js           # Funciones de renderizado en el DOM
-│   └── main.js         # Punto de entrada, eventos y cookies
+│   ├── main.js         # Punto de entrada, eventos, cookies y sesión
+│   └── inicio.js       # Carga de ayuda.txt en la vista de Inicio
 ├── BRIEF.md            # Brief órbita 1
 ├── ORBITA2.md          # Sistema visual órbita 2
 ├── CHANGELOG.md        
 ├── README.md           
 ├── eslint.config.js    # Configuración de ESLint
+├── .vscode/
+│   └── settings.json   # Configuración de Live Server (ignora db.json)
 └── package.json        # Dependencias de desarrollo
 ```
 
@@ -113,6 +146,113 @@ npm install --save-dev eslint @eslint/js globals
 ```
 
 --------
+
+
+## Hito 3: API falsa, búsqueda y sesión
+
+En este hito se ha conectado TuDespensa a una API falsa construida con [json-server](https://github.com/typicode/json-server) (`db.json`) y se ha sustituido el almacenamiento en `localStorage` por peticiones HTTP asíncronas con `fetch`. Además se ha implementado búsqueda, filtrado y ordenación de alimentos, alta y baja de stock, y un inicio de sesión simulado con persistencia en `sessionStorage`.
+
+### Carga asíncrona vs. datos locales en el código
+
+**Ventajas:**
+- **Persistencia real entre recargas:** los datos viven en `db.json` y sobreviven al cierre del navegador o al borrado de la caché, a diferencia de `localStorage` que podía limpiarse accidentalmente.
+- **Desacoplamiento entre interfaz y datos:** `js/almacen.js` ya no lee/escribe `localStorage` directamente; solo hace peticiones HTTP. La interfaz no sabe *dónde* residen los datos, solo que los pide al servidor.
+- **Filtrado y ordenación delegados al servidor:** gracias a `URLSearchParams`, `json-server` resuelve `?q=pollo&categoriaId=5&_sort=nombre&_order=asc` en el backend, evitando traer todo el catálogo al navegador para filtrar en JavaScript.
+
+**Inconvenientes:**
+- **Latencia de red:** cada operación (cargar, crear, borrar) espera una respuesta HTTP, por lo que la interfaz no es instantánea como con `localStorage`.
+- **Gestión de estados visibles:** hay que mostrar estados de "Cargando...", lista vacía y mensajes de error en el DOM si el servidor no responde (por ejemplo, si `json-server` está apagado).
+- **Dependencia del servidor:** si la API no está encendida, la aplicación no puede leer ni escribir datos.
+
+**Cambios implicados en TuDespensa:**
+- Reescritura completa de `js/almacen.js` con `fetch` y `async/await`, exponiendo `obtenerTodos`, `obtenerPorId`, `crear`, `actualizar` y `borrar` como módulos ES.
+- Eliminación de `js/datos.js` (las categorías y alimentos ahora vienen de `/categorias` y `/alimentos` en `db.json`).
+- Gestión de errores con `try/catch` en `js/main.js` y mensajes visibles en el DOM sin usar `alert()`.
+- Adaptación de `registro.html`, `contacto.html` e `inventario.html` a la asincronía, con estados de carga y error visibles.
+
+### Por qué `fetch` con `async/await` frente a `XMLHttpRequest` o `.then()`
+
+La lectura secuencial de `async/await` es mucho más limpia y mantenible que los callbacks de `XMLHttpRequest` o las cadenas largas de `.then()/.catch()`. Además, permite gestionar los errores de forma unificada con un solo bloque `try/catch` en lugar de encadenar manejadores de error en cada promesa.
+
+Ejemplo real extraído de `js/almacen.js` (función `crear`):
+
+```javascript
+async function crear(coleccion, dato) {
+  const datoSinId = { ...dato };
+  delete datoSinId.id;
+
+  const respuesta = await fetch(URL_API + "/" + coleccion, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datoSinId)
+  });
+
+  if (!respuesta.ok) {
+    throw new Error("Error al crear en " + coleccion + " (" + respuesta.status + ")");
+  }
+
+  return await respuesta.json();
+}
+```
+
+Comparado con una implementación en `XMLHttpRequest`, este código elimina la necesidad de manejar `onreadystatechange`, comprobar `readyState === 4`, parsear manualmente la respuesta y encadenar callbacks. Con `.then()` sería posible, pero el flujo se rompería en varias funciones intermedias, dificultando la depuración y el manejo centralizado de errores.
+
+### Seguridad del inicio de sesión simulado
+
+**Qué protege:**
+- La experiencia de usuario y el flujo visual en el navegador: al iniciar sesión, el nombre del usuario aparece en la cabecera (`@usuario`) y se muestra un botón "Cerrar sesión".
+- Los controles de edición y borrado de alimentos en `inventario.html` están ocultos o deshabilitados cuando no hay sesión iniciada, evitando que un usuario anónimo añada o elimine stock por accidente.
+- El usuario activo se recuerda en `sessionStorage` bajo la clave `tudespensa_sesion`, por lo que se mantiene durante la pestaña del navegador y se pierde al cerrarla.
+
+**Qué NO protege:**
+- Cualquier persona con acceso a las Herramientas de Desarrollo del navegador puede inspeccionar o modificar el contenido de `sessionStorage` y suplantar la identidad de otro usuario.
+- No hay validación de contraseñas: `db.json` no almacena contraseñas, por tanto cualquiera puede iniciar sesión con el `usuario` y `email` de cualquier registro existente en `/usuarios`.
+- Se pueden lanzar peticiones `POST`/`DELETE`/`PATCH` directamente contra `http://localhost:3000/alimentos` desde la consola del navegador o desde Postman, saltándose completamente la interfaz de TuDespensa.
+
+**En una aplicación real haría falta:**
+- Autenticación en servidor con contraseñas hasheadas (bcrypt o Argon2).
+- Tokens JWT o cookies `HttpOnly` firmadas para mantener la sesión de forma segura.
+- Comprobación de permisos en cada endpoint del backend, para que solo el propietario de un recurso pueda modificarlo o eliminarlo.
+
+### Análisis de una petición real de TuDespensa frente a `ayuda.txt`
+
+**Petición real de la app (búsqueda filtrada y ordenada de alimentos):**
+
+```
+GET /alimentos?q=pollo&categoriaId=5&_sort=nombre&_order=asc
+```
+
+- **Qué viaja en la URL (`URLSearchParams`):** `q=pollo` (búsqueda por texto), `categoriaId=5` (filtro por categoría), `_sort=nombre` y `_order=asc` (ordenación alfabética ascendente). Todo serializado en la cadena de consulta de la URL.
+- **Qué viaja en el body:** nada (vacío), porque es una petición `GET`.
+- **Cabeceras:** no se envía `Content-Type` porque no hay cuerpo.
+- **Formato de la respuesta:** `application/json`, parseada con `respuesta.json()`. Devuelve un array de objetos alimento que coinciden con los criterios.
+
+**Petición de alta de un alimento:**
+
+```
+POST /alimentos
+Content-Type: application/json
+
+{"nombre":"Pechuga de Pavo","categoriaId":5,"cantidad":"400 g","caducidad":"2026-12-10","ubicacion":"Nevera"}
+```
+
+- **Qué viaja en el body:** el objeto del alimento serializado con `JSON.stringify()`, sin el campo `id` (para que `json-server` lo genere automáticamente).
+- **Cabecera:** `Content-Type: application/json` para que el servidor sepa interpretar el cuerpo como JSON.
+- **Formato de la respuesta:** `application/json`, con el objeto creado incluyendo su `id` asignado.
+
+**Petición de `ayuda.txt` (vista de Inicio):**
+
+```
+GET ./ayuda.txt
+```
+
+- **Parámetros:** ninguno. No se usa `URLSearchParams` ni se añade cadena de consulta.
+- **Cuerpo:** vacío (es una `GET`).
+- **Cabeceras:** no se envía `Content-Type` en la petición.
+- **Formato de la respuesta:** texto plano (`text/plain`), leído con `respuesta.text()` e insertado directamente en el DOM respetando los saltos de línea (`white-space: pre-line`).
+
+En resumen: las peticiones a la API (`/alimentos`, `/usuarios`, etc.) intercambian datos estructurados en JSON con parámetros de filtrado en la URL y cuerpos serializados, mientras que la petición a `ayuda.txt` es una recuperación de contenido estático sin parámetros ni cuerpo, leída como texto plano.
+
 # 👤 Autor
 * **Alumno:** Cristian Carrasco Jiménez
 * **Curso:** 2º DAW — IES Rafael Alberti
