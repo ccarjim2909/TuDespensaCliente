@@ -44,12 +44,32 @@
     <section class="inventario-cabecera">
       <h1 class="inventario-cabecera__titulo">Mi Inventario</h1>
 
-      <form class="formulario-ingrediente" action="#" method="post">
-        <label for="nuevo-ingrediente" class="formulario-ingrediente__etiqueta">Añadir alimento</label>
+      <section class="inventario-sesion-requerida" hidden>
+        <p>Inicia sesión para añadir o eliminar alimentos de tu despensa. <a href="acceso.html">Iniciar sesión</a></p>
+      </section>
+
+      <form class="formulario-ingrediente" action="#" method="post" novalidate>
+        <label for="alimento-nombre" class="formulario-ingrediente__etiqueta">Añadir alimento</label>
         <fieldset class="formulario-ingrediente__grupo">
-          <input type="text" id="nuevo-ingrediente" name="ingrediente" class="formulario-ingrediente__entrada campo__entrada" placeholder="Ingrediente..." required>
+          <input type="text" id="alimento-nombre" name="nombre" class="campo__entrada" placeholder="Nombre del alimento" required aria-describedby="error-alimento-nombre">
+          <span id="error-alimento-nombre" class="campo__error" role="alert"></span>
+          <select id="alimento-categoria" name="categoriaId" class="campo__entrada" required aria-describedby="error-alimento-categoria">
+            <option value="">Selecciona una categoría</option>
+          </select>
+          <span id="error-alimento-categoria" class="campo__error" role="alert"></span>
+          <input type="text" id="alimento-cantidad" name="cantidad" class="campo__entrada" placeholder="Ej. 1 kg" required aria-describedby="error-alimento-cantidad">
+          <span id="error-alimento-cantidad" class="campo__error" role="alert"></span>
+          <input type="date" id="alimento-caducidad" name="caducidad" class="campo__entrada" required aria-describedby="error-alimento-caducidad">
+          <span id="error-alimento-caducidad" class="campo__error" role="alert"></span>
+          <select id="alimento-ubicacion" name="ubicacion" class="campo__entrada" required aria-describedby="error-alimento-ubicacion">
+            <option value="Nevera">Nevera</option>
+            <option value="Despensa">Despensa</option>
+            <option value="Congelador">Congelador</option>
+          </select>
+          <span id="error-alimento-ubicacion" class="campo__error" role="alert"></span>
           <button type="submit" class="formulario-ingrediente__boton boton boton--oscuro boton--mediano">Añadir alimento</button>
         </fieldset>
+        <p id="error-alimento-global" class="formulario-auth__error" role="alert"></p>
       </form>
     </section>
 
@@ -58,6 +78,29 @@
         <h2 class="inventario-stock__titulo">En Stock</h2>
         <p class="inventario-stock__contador">0 alimentos</p>
       </header>
+
+      <section class="filtros-alimentos" aria-label="Filtros de alimentos">
+        <div class="filtros-alimentos__grupo">
+          <label for="buscador-alimentos" class="filtros-alimentos__etiqueta">Buscar</label>
+          <input type="search" id="buscador-alimentos" class="campo__entrada" placeholder="Buscar alimentos...">
+        </div>
+        <div class="filtros-alimentos__grupo">
+          <label for="filtro-categoria" class="filtros-alimentos__etiqueta">Categoría</label>
+          <select id="filtro-categoria" class="campo__entrada">
+            <option value="">Todas las categorías</option>
+          </select>
+        </div>
+        <div class="filtros-alimentos__grupo">
+          <label for="orden-alimentos" class="filtros-alimentos__etiqueta">Ordenar por</label>
+          <select id="orden-alimentos" class="campo__entrada">
+            <option value="">Por defecto</option>
+            <option value="_sort=nombre&_order=asc">Nombre (A-Z)</option>
+            <option value="_sort=nombre&_order=desc">Nombre (Z-A)</option>
+            <option value="_sort=caducidad&_order=asc">Caducidad (más próxima)</option>
+            <option value="_sort=caducidad&_order=desc">Caducidad (más lejana)</option>
+          </select>
+        </div>
+      </section>
 
       <ul class="o-cuadricula"></ul>
     </section>
@@ -82,9 +125,8 @@
     </ul>
   </nav>
 
-    <script src="./js/datos.js"></script>
-    <script src="./js/ui.js"></script>
-    <script src="./js/main.js"></script>
+    <script type="module" src="./js/ui.js"></script>
+    <script type="module" src="./js/main.js"></script>
 
 </body>
 </html>

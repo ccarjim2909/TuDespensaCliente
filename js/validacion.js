@@ -1,11 +1,11 @@
-function validarCampoObligatorio(valor, elemento) {
+export function validarCampoObligatorio(valor, elemento) {
   if (elemento && elemento.required && valor.trim() === "") {
     return "Este campo es obligatorio.";
   }
   return null;
 }
 
-function validarUsuario(valor, elemento) {
+export function validarUsuario(valor, elemento) {
   const errorObligatorio = validarCampoObligatorio(valor, elemento);
   if (errorObligatorio !== null) {
     return errorObligatorio;
@@ -30,7 +30,7 @@ function validarUsuario(valor, elemento) {
   return null;
 }
 
-function validarEmail(valor, elemento) {
+export function validarEmail(valor, elemento) {
   const errorObligatorio = validarCampoObligatorio(valor, elemento);
   if (errorObligatorio !== null) {
     return errorObligatorio;
@@ -46,7 +46,7 @@ function validarEmail(valor, elemento) {
   return null;
 }
 
-function validarContrasena(valor, elemento) {
+export function validarContrasena(valor, elemento) {
   const errorObligatorio = validarCampoObligatorio(valor, elemento);
   if (errorObligatorio !== null) {
     return errorObligatorio;
@@ -67,7 +67,7 @@ function validarContrasena(valor, elemento) {
   return null;
 }
 
-function validarRepetirContrasena(valor, contrasenaOriginal, elemento) {
+export function validarRepetirContrasena(valor, contrasenaOriginal, elemento) {
   const errorObligatorio = validarCampoObligatorio(valor, elemento);
   if (errorObligatorio !== null) {
     return errorObligatorio;
@@ -80,7 +80,7 @@ function validarRepetirContrasena(valor, contrasenaOriginal, elemento) {
   return null;
 }
 
-function validarFechaNacimiento(valor, elemento) {
+export function validarFechaNacimiento(valor, elemento) {
   const errorObligatorio = validarCampoObligatorio(valor, elemento);
   if (errorObligatorio !== null) {
     return errorObligatorio;
@@ -109,14 +109,14 @@ function validarFechaNacimiento(valor, elemento) {
   return null;
 }
 
-function validarAceptacion(checked, elemento) {
+export function validarAceptacion(checked, elemento) {
   if (elemento && elemento.required && !checked) {
     return "Debes aceptar las condiciones de uso para continuar.";
   }
   return null;
 }
 
-function validarTelefono(valor, esObligatorioPorContacto) {
+export function validarTelefono(valor, esObligatorioPorContacto) {
   const limpio = valor.trim();
 
   if (limpio === "") {
@@ -134,7 +134,7 @@ function validarTelefono(valor, esObligatorioPorContacto) {
   return null;
 }
 
-function validarMotivo(valor, elemento) {
+export function validarMotivo(valor, elemento) {
   const errorObligatorio = validarCampoObligatorio(valor, elemento);
   if (errorObligatorio !== null) {
     return errorObligatorio;
@@ -142,7 +142,7 @@ function validarMotivo(valor, elemento) {
   return null;
 }
 
-function validarMensaje(valor, elemento) {
+export function validarMensaje(valor, elemento) {
   const errorObligatorio = validarCampoObligatorio(valor, elemento);
   if (errorObligatorio !== null) {
     return errorObligatorio;

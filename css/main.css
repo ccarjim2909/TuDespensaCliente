@@ -560,3 +560,91 @@ h3 {
 .formulario-auth__enlace:hover {
   text-decoration: underline;
 }
+
+.listado__estado {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 16px 8px;
+  font-size: 0.875rem;
+}
+
+.listado__estado--error {
+  color: var(--color-estado-error);
+}
+
+.formulario-auth__error {
+  color: var(--color-estado-error);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.tarjeta-ayuda__error {
+  color: var(--color-estado-error);
+  font-size: 0.875rem;
+  margin-top: 12px;
+}
+
+.tarjeta-ayuda__contenido {
+  white-space: pre-line;
+  margin-top: 12px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.filtros-alimentos {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 16px;
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio-tarjeta);
+}
+
+.filtros-alimentos__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filtros-alimentos__etiqueta {
+  font-weight: 500;
+  font-size: 0.8125rem;
+}
+
+.cabecera__sesion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cabecera__usuario {
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.cabecera__cerrar-sesion {
+  white-space: nowrap;
+}
+
+.inventario-sesion-requerida {
+  padding: 16px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio-tarjeta);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.inventario-sesion-requerida p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.inventario-sesion-requerida a {
+  color: var(--color-primario);
+  font-weight: 500;
+  text-decoration: underline;
+}

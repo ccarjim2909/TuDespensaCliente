@@ -1,4 +1,6 @@
-function obtenerNombreCategoria(categorias, categoriaId) {
+import { obtenerSesion } from "./almacen.js";
+
+export function obtenerNombreCategoria(categorias, categoriaId) {
   for (let i = 0; i < categorias.length; i = i + 1) {
     const categoriaActual = categorias[i];
 
@@ -6,10 +8,11 @@ function obtenerNombreCategoria(categorias, categoriaId) {
       return categoriaActual.nombre;
     }
   }
-  return "Sin categoría"; 
+  return "Sin categoría";
 }
 
-function renderizarListadoAlimentos(contenedor, alimentos, categorias, panelDetalle) {
+export function renderizarListadoAlimentos(contenedor, alimentos, categorias, panelDetalle, onBorrar) {
+  const sesion = obtenerSesion();
   contenedor.innerHTML = "";
 
   alimentos.forEach((alimento) => {
@@ -26,19 +29,34 @@ function renderizarListadoAlimentos(contenedor, alimentos, categorias, panelDeta
         <h3 class="tarjeta-alimento__nombre">${alimento.nombre}</h3>
         <p class="tarjeta-alimento__categoria">${nombreCategoria}</p>
         <button type="button" class="tarjeta-alimento__detalle boton boton--secundario boton--pequeno">Ver ficha</button>
+        ${sesion ? "<button type=\"button\" class=\"tarjeta-alimento__borrar boton boton--oscuro boton--pequeno\" data-id=\"" + alimento.id + "\">Borrar</button>" : ""}
       </article>
     `;
 
-    li.querySelector(".tarjeta-alimento").addEventListener("click", () => {
+    const articulo = li.querySelector(".tarjeta-alimento");
+    articulo.addEventListener("click", (evento) => {
+      if (evento.target.closest(".tarjeta-alimento__borrar")) {
+        return;
+      }
       renderizarDetalleAlimento(panelDetalle, alimento, categorias);
       panelDetalle.scrollIntoView({ behavior: "smooth" });
     });
+
+    if (onBorrar) {
+      const btnBorrar = li.querySelector(".tarjeta-alimento__borrar");
+      if (btnBorrar) {
+        btnBorrar.addEventListener("click", (evento) => {
+          evento.stopPropagation();
+          onBorrar(String(alimento.id));
+        });
+      }
+    }
 
     contenedor.appendChild(li);
   });
 }
 
-function renderizarDetalleAlimento(contenedorDetalle, alimento, categorias) {
+export function renderizarDetalleAlimento(contenedorDetalle, alimento, categorias) {
   const nombreCategoria = obtenerNombreCategoria(categorias, alimento.categoriaId);
 
   contenedorDetalle.innerHTML = `
@@ -62,7 +80,7 @@ function renderizarDetalleAlimento(contenedorDetalle, alimento, categorias) {
   contenedorDetalle.hidden = false;
 }
 
-function renderizarUsuarios(contenedor, usuarios, contadorElemento) {
+export function renderizarUsuarios(contenedor, usuarios, contadorElemento) {
   contenedor.innerHTML = "";
 
   if (contadorElemento) {
@@ -101,7 +119,7 @@ function renderizarUsuarios(contenedor, usuarios, contadorElemento) {
   }
 }
 
-function renderizarMensajes(contenedor, mensajes, contadorElemento) {
+export function renderizarMensajes(contenedor, mensajes, contadorElemento) {
   contenedor.innerHTML = "";
 
   if (contadorElemento) {
@@ -138,4 +156,12 @@ function renderizarMensajes(contenedor, mensajes, contadorElemento) {
 
     contenedor.appendChild(li);
   }
+}
+
+export function mostrarEstadoListado(contenedor, tipo, mensaje) {
+  contenedor.innerHTML = "";
+  const li = document.createElement("li");
+  li.className = "o-cuadricula__item";
+  li.innerHTML = "<p class=\"listado__estado listado__estado--" + tipo + "\">" + mensaje + "</p>";
+  contenedor.appendChild(li);
 }
