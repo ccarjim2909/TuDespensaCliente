@@ -1,88 +1,107 @@
-const PREFIJO_ALMACEN = "tudespensa_";
+const URL_API = "http://localhost:3000";
 
-function obtenerTodos(coleccion) {
-  const clave = PREFIJO_ALMACEN + coleccion;
-  const datosCrudos = localStorage.getItem(clave);
+async function obtenerTodos(coleccion, parametros) {
+  let url = URL_API + "/" + coleccion;
 
-  if (!datosCrudos) {
-    return [];
-  }
-
-  return JSON.parse(datosCrudos);
-}
-
-function guardarColeccion(coleccion, lista) {
-  const clave = PREFIJO_ALMACEN + coleccion;
-  localStorage.setItem(clave, JSON.stringify(lista));
-}
-
-function obtenerPorId(coleccion, id) {
-  const lista = obtenerTodos(coleccion);
-  let encontrado = null;
-  let i = 0;
-
-  while (i < lista.length && encontrado === null) {
-    if (String(lista[i].id) === String(id)) {
-      encontrado = lista[i];
-    }
-    i = i + 1;
-  }
-
-  return encontrado;
-}
-
-function crear(coleccion, dato) {
-  const lista = obtenerTodos(coleccion);
-  const nuevoRegistro = {
-    ...dato,
-    id: Date.now()
-  };
-
-  lista.push(nuevoRegistro);
-  guardarColeccion(coleccion, lista);
-  return nuevoRegistro;
-}
-
-function actualizar(coleccion, id, dato) {
-  const lista = obtenerTodos(coleccion);
-  let actualizado = null;
-  let i = 0;
-
-  while (i < lista.length && actualizado === null) {
-    if (String(lista[i].id) === String(id)) {
-      lista[i] = {
-        ...lista[i],
-        ...dato,
-        id: lista[i].id
-      };
-      actualizado = lista[i];
-    }
-    i = i + 1;
-  }
-
-  if (actualizado !== null) {
-    guardarColeccion(coleccion, lista);
-  }
-
-  return actualizado;
-}
-
-function borrar(coleccion, id) {
-  const lista = obtenerTodos(coleccion);
-  const nuevaLista = [];
-  let eliminado = false;
-
-  for (let i = 0; i < lista.length; i = i + 1) {
-    if (String(lista[i].id) === String(id)) {
-      eliminado = true;
-    } else {
-      nuevaLista.push(lista[i]);
+  if (parametros) {
+    const textoParametros = parametros.toString ? parametros.toString() : String(parametros);
+    if (textoParametros !== "") {
+      url = url + "?" + textoParametros;
     }
   }
 
-  if (eliminado) {
-    guardarColeccion(coleccion, nuevaLista);
+  const respuesta = await fetch(url);
+
+  if (!respuesta.ok) {
+    throw new Error("Error al obtener " + coleccion + " (" + respuesta.status + ")");
   }
 
-  return eliminado;
+  return await respuesta.json();
 }
+
+async function obtenerPorId(coleccion, id) {
+  const respuesta = await fetch(URL_API + "/" + coleccion + "/" + id);
+
+  if (!respuesta.ok) {
+    throw new Error("Error al obtener " + coleccion + " " + id + " (" + respuesta.status + ")");
+  }
+
+  return await respuesta.json();
+}
+
+async function crear(coleccion, dato) {
+  const datoSinId = { ...dato };
+  delete datoSinId.id;
+
+  const respuesta = await fetch(URL_API + "/" + coleccion, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datoSinId)
+  });
+
+  if (!respuesta.ok) {
+    throw new Error("Error al crear en " + coleccion + " (" + respuesta.status + ")");
+  }
+
+  return await respuesta.json();
+}
+
+async function actualizar(coleccion, id, dato) {
+  const respuesta = await fetch(URL_API + "/" + coleccion + "/" + id, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dato)
+  });
+
+  if (!respuesta.ok) {
+    throw new Error("Error al actualizar " + coleccion + " " + id + " (" + respuesta.status + ")");
+  }
+
+  return await respuesta.json();
+}
+
+async function borrar(coleccion, id) {
+  const respuesta = await fetch(URL_API + "/" + coleccion + "/" + id, {
+    method: "DELETE"
+  });
+
+  if (!respuesta.ok) {
+    throw new Error("Error al borrar " + coleccion + " " + id + " (" + respuesta.status + ")");
+  }
+
+  return true;
+}
+
+const CLAVE_SESION = "tudespensa_sesion";
+
+function obtenerSesion() {
+  const valor = sessionStorage.getItem(CLAVE_SESION);
+  if (!valor) {
+    return null;
+  }
+  try {
+    return JSON.parse(valor);
+  } catch {
+    return null;
+  }
+}
+
+function guardarSesion(usuario) {
+  sessionStorage.setItem(CLAVE_SESION, JSON.stringify(usuario));
+}
+
+function limpiarSesion() {
+  sessionStorage.removeItem(CLAVE_SESION);
+}
+
+export {
+  obtenerTodos,
+  obtenerPorId,
+  crear,
+  actualizar,
+  borrar,
+  obtenerSesion,
+  guardarSesion,
+  limpiarSesion,
+  CLAVE_SESION
+};
