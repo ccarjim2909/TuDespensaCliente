@@ -311,8 +311,10 @@ async function inicializarAcceso() {
       }
 
       guardarSesion(usuarios[0]);
-      actualizarCabeceraSesion();
-      window.location.href = "inventario.html";
+      if (typeof window.actualizarCabeceraSesionSPA === "function") {
+        window.actualizarCabeceraSesionSPA();
+      }
+      location.hash = "/inventario";
     } catch (error) {
       const mensaje = obtenerMensajeError(error);
       mostrarErrorGlobal(form, "error-acceso-global", mensaje);
@@ -890,10 +892,9 @@ async function inicializarContacto() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
-  await inicializarInventario();
-  inicializarRegistro();
-  inicializarContacto();
-  await inicializarAcceso();
-  actualizarCabeceraSesion();
-});
+export {
+  inicializarInventario,
+  inicializarRegistro,
+  inicializarContacto,
+  inicializarAcceso
+};
