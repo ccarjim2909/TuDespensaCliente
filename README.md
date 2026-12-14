@@ -264,7 +264,15 @@ En este hito se ha convertido la aplicación multipágina (seis archivos `.html`
 
 1. **Enrutador propio como clase ES6** (`js/enrutador.js`): navegación por hash (`#/inventario`, `#/recetas`, etc.) sin recargar la página. El enrutador usa propiedades privadas (`#`), inyección de dependencias para el guardia de sesión y mantiene la vista al recargar o pegar una URL directa.
 2. **Vistas protegidas**: Mi Inventario (`#/inventario`) y Recetas Sugeridas (`#/recetas`) requieren sesión activa y redirigen a Acceso (`#/acceso`) si no la hay. Inicio, Acceso, Registro y Contacto son públicas.
-3. **Colección `recetas` en `db.json`**: 11 recetas que usan ingredientes del stock real, incluyendo 3 recetas con ingredientes no disponibles inicialmente (Pimiento Rojo, Pan Rallado, Limón) para probar la reactividad del motor.
+3. **Colección `recetas` en `db.json`**: 11 recetas que usan ingredientes del stock real, incluyendo 3 recetas con ingredientes no disponibles inicialmente (Pimiento Rojo, Pan Rallado, Limón) para probar la reactividad del motor. Para que cada una aparezca en `#/recetas`, añade en Mi Inventario (`#/inventario`) los alimentos que faltan:
+
+| Receta | Ingredientes que faltan inicialmente | Qué añadir en Mi Inventario |
+| :--- | :--- | :--- |
+| Pasta con pimiento rojo | Pimiento Rojo | Añade el alimento "Pimiento Rojo" (Macarrones, Orégano y Aceite de Oliva Virgen Extra ya están en stock) |
+| Pan tostado con limón | Pan Rallado, Limón | Añade los alimentos "Pan Rallado" y "Limón" (Aceite de Oliva Virgen Extra ya está en stock) |
+| Pollo al limón | Limón | Añade el alimento "Limón" (Pechuga de Pollo, Orégano y Aceite de Oliva Virgen Extra ya están en stock) |
+
+Una vez añadidos, vuelve a entrar en `#/recetas` y el motor recalculará el cruce con el filtro estricto al 100 % y mostrará las nuevas recetas.
 4. **Motor de sugerencia simulado** (`js/recetas.js`): cruce en JavaScript entre los ingredientes de cada receta y el stock real de `/alimentos`, con normalización de textos (minúsculas y sin tildes), filtro estricto al 100 % (solo se sugieren recetas cuyos ingredientes están todos disponibles), botón "Generar otras recetas" que rota propuestas sin repetir hasta agotarlas, y ficha de detalle de cada receta con pasos de preparación y desglose de ingredientes.
 5. **Limpieza**: eliminados los 5 archivos `.html` antiguos (`acceso.html`, `contacto.html`, `inventario.html`, `recetas.html`, `registro.html`); todos los enlaces internos usan rutas con hash.
 

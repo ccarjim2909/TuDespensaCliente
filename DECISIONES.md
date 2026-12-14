@@ -29,3 +29,17 @@ Solo **Mi Inventario** (`#/inventario`) y **Recetas Sugeridas** (`#/recetas`) re
 - **Métodos privados:** `#resolverRuta()` y `#actualizarVista(idVista)` son internos y no expuestos al exterior.
 - **Inyección de dependencias:** la comprobación de sesión se resuelve a través de una función externa pasada al enrutador, no mediante una importación directa de `almacen.js`, lo que hace a `Enrutador` reutilizable en otros contextos.
 - **Composición:** `#navegar()` compone la lógica de navegación con el guardia externo: si la ruta está protegida y el guardia devuelve `false`, se redirige a `/acceso`.
+
+## 2026-12-14 · Hito 4 · Recetas extra y reactividad del motor de sugerencia
+
+El motor de sugerencia (`js/recetas.js`) usa un **filtro estricto al 100 %**: solo se sugieren recetas cuyos ingredientes están todos disponibles en `/alimentos` (`porcentaje === 100`). Como no hay una API externa de IA real, el "motor" es un cruce en JavaScript contra la propia API falsa de json-server.
+
+Se añadieron 3 recetas "extra" en `db.json` que usan ingredientes no disponibles inicialmente, para demostrar la reactividad del motor al añadir alimentos desde Mi Inventario:
+
+| Receta | Ingredientes que faltan inicialmente | Qué añadir en Mi Inventario (`#/inventario`) |
+| :--- | :--- | :--- |
+| Pasta con pimiento rojo | Pimiento Rojo | Añade el alimento "Pimiento Rojo" (Macarrones, Orégano y Aceite de Oliva Virgen Extra ya están en stock) |
+| Pan tostado con limón | Pan Rallado, Limón | Añade los alimentos "Pan Rallado" y "Limón" (Aceite de Oliva Virgen Extra ya está en stock) |
+| Pollo al limón | Limón | Añade el alimento "Limón" (Pechuga de Pollo, Orégano y Aceite de Oliva Virgen Extra ya están en stock) |
+
+Una vez añadidos los alimentos en `#/inventario` y vuelto a entrar en `#/recetas`, el motor recalcula el cruce con el filtro estricto al 100 % y muestra las nuevas recetas automáticamente, simulando el comportamiento de un motor de recomendación real sin necesidad de claves de API externas.
