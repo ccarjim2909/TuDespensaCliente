@@ -9,12 +9,18 @@ Solo **Mi Inventario** (`#/inventario`) y **Recetas Sugeridas** (`#/recetas`) re
 ## Documentación POO — clase Enrutador (`js/enrutador.js`)
 
 ### Qué pidió el agente (enunciado del Hito 4)
-- El enrutador propio debe implementarse como una clase ES6 (por ejemplo `class Enrutador` en `js/enrutador.js`) para poder documentar las características de POO en `DECISIONES.md`.
+1. Convertir la aplicación multipágina actual (`index.html`, `inventario.html`, `recetas.html`, `acceso.html`, `registro.html`, `contacto.html`) en una SPA completa dentro de un único `index.html`, manteniendo todo lo de los hitos anteriores (json-server en `db.json`, validaciones, CRUD de usuarios/mensajes/alimentos y sesión en `sessionStorage`).
+2. Completar la vista de Recetas Sugeridas: añadir una colección "recetas" en `db.json` y cruzar en JS los ingredientes de cada receta con el stock real de `/alimentos` para sugerir recetas compatibles; dar funcionalidad real al botón "Generar otras recetas" (rotando propuestas) y permitir ver el detalle de cada receta.
+3. Implementar el enrutador propio como una clase ES6 (por ejemplo `class Enrutador` en `js/enrutador.js`) para poder documentar las características de POO en `DECISIONES.md`.
+4. Las vistas que requieran sesión deben redirigir automáticamente a la vista de acceso si no hay sesión activa.
+5. Si se recarga la página o se pega una URL concreta, la SPA debe mantener la misma vista.
 
 ### Qué ajustó el alumno
 - Se usa `<main class="o-contenedor" id="router-outlet">` como contenedor principal de las vistas, manteniendo el HTML semántico sin etiquetas `<div>`.
 - La clase `Enrutador` incluye propiedades privadas con `#`, `constructor`, métodos públicos `registrar()`, `irARuta()` e `iniciar()`, y métodos privados para resolver el hash y actualizar la vista.
 - Se desacopló la comprobación de sesión: `Enrutador` no importa `almacen.js`. En su lugar, se inyecta una función de comprobación mediante `registrarGuardia(fn)` (inyección de dependencias / función de orden superior), y las rutas se marcan como protegidas con `proteger(ruta)`.
+- El motor de recetas usa filtro estricto al 100 %: solo se sugieren recetas cuyos ingredientes están todos disponibles en el stock (`porcentaje === 100`). Esto se acordó en el Hito 4 para evitar mostrar recetas incompletas.
+- Se eliminaron los 5 archivos `.html` antiguos (`acceso.html`, `contacto.html`, `inventario.html`, `recetas.html`, `registro.html`) y todos los enlaces internos usan rutas con hash.
 
 ### Características de POO aplicadas en la clase Enrutador
 - **Encapsulamiento:** propiedades privadas `#contenedor`, `#rutas`, `#guardia` y `#rutasProtegidas` accesibles solo desde dentro de la clase mediante el operador `#` de ES6.

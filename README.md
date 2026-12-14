@@ -15,8 +15,9 @@ Funcionalidades divididas en piezas incrementales y ordenadas por prioridad de i
 | **3 (Sprint 2)** | **Formularios, validación y persistencia (`localStorage` y Cookies)** | Capa de acceso a datos (`almacen.js`), módulo de validación (`validacion.js`), CRUD completo de usuarios en `Registro`, formulario de soporte con cookies en `Contacto` y confirmación con `<dialog>`. | Completado |
 | **4 (Sprint 3)** | **Búsqueda y filtrado por categoría** | Filtro reactivo en tiempo real por nombre de ingrediente y por categoría (Lácteos, Verduras, Despensa, etc.). | Completado |
 | **5 (Sprint 3)** | **Alta y baja de stock con validación** | Formulario para añadir nuevos alimentos al inventario con validación de campos, control de duplicados y eliminación de stock en la API falsa. | Completado |
-| **6 (Sprint 4)** | **Motor de sugerencia de recetas** | Cruce dinámico entre los ingredientes disponibles en stock y los ingredientes requeridos por cada receta. | Pendiente |
+| **6 (Sprint 4)** | **Motor de sugerencia de recetas** | Cruce dinámico entre los ingredientes disponibles en stock y los ingredientes requeridos por cada receta. | Completado |
 | **7 (Sprint 4)** | **Consumo de API externa y autenticación** | Conexión asíncrona (`fetch`) para carga de datos/recetas y gestión de sesión simulada en `Acceso`. | Completado |
+| **8 (Sprint 4)** | **SPA de página única** | Conversión de la aplicación multipágina a un único `index.html` con enrutador propio (`class Enrutador`), redirección de vistas protegidas a Acceso y mantenimiento de vista al recargar. | Completado |
 
 ## Puesta en marcha
 
@@ -43,7 +44,7 @@ Sigue estos pasos para arrancar el proyecto en local:
    - Si usas la extensión **Live Server** de VS Code: haz clic en "Go Live" desde el editor.
    - O sirve la carpeta con cualquier servidor estático (por ejemplo, `npx serve .` o `python -m http.server`).
 
-   Luego abre `http://localhost:5500` (o el puerto que use tu servidor estático) y navega por las vistas: Inicio, Mi Inventario, Acceso, Registro, Contacto y Recetas.
+   Luego abre `http://localhost:5500` (o el puerto que use tu servidor estático) y navega por las vistas: Inicio, Mi Inventario, Acceso, Registro, Contacto y Recetas. Todas las vistas están dentro de un único `index.html` y se navega entre ellas mediante rutas con hash (`#/inventario`, `#/recetas`, `#/acceso`, etc.).
 
    > ⚠️ Abre `index.html` a través de un servidor HTTP, no directamente como archivo (`file://`), para que las peticiones `fetch` a `http://localhost:3000` funcionen correctamente.
 
@@ -85,30 +86,27 @@ Sigue estos pasos para arrancar el proyecto en local:
 
 ---
 
-## Mapa de Pantallas
+## Mapa de Pantallas (SPA)
 
-| Vista / Archivo | Ruta | Datos que muestra |
-| :--- | :--- | :--- |
-| **Inicio** | `index.html` | Banner de acción rápida, resumen del estado de la despensa y accesos directos a las secciones principales. |
-| **Mi Inventario** | `inventario.html` | Listado dinámico de alimentos en stock (nombre, categoría, cantidad, caducidad), formulario de alta y panel de **detalle del alimento** al hacer clic. |
-| **Recetas Sugeridas** | `recetas.html` | Listado de recetas compatibles con el stock (título, tiempo, dificultad, ingredientes usados). |
-| **Acceso** | `acceso.html` | Formulario de inicio de sesión (correo electrónico y contraseña) y enlace a registro. |
-| **Registro** | `registro.html` | Formulario de creación y edición de cuentas de usuario con validación completa y listado de usuarios registrados en `localStorage`. |
-| **Contacto** | `contacto.html` | Formulario de soporte y sugerencias con validación cruzada, cookies para recordar datos y listado de mensajes enviados. |
+Todas las vistas residen en un único `index.html`. La navegación se realiza mediante rutas con hash:
+
+| Vista | Ruta | ¿Pide sesión? | Datos que muestra |
+| :--- | :--- | :--- | :--- |
+| **Inicio** | `#/` | No | Banner de acción rápida, guía de conservación y accesos directos a las secciones principales. |
+| **Acceso** | `#/acceso` | No | Formulario de inicio de sesión y enlace a registro. |
+| **Registro** | `#/registro` | No | Formulario de creación y edición de cuentas de usuario con validación completa y listado de usuarios registrados. |
+| **Mi Inventario** | `#/inventario` | **Sí** | Listado dinámico de alimentos en stock, formulario de alta, buscador, filtros por categoría y ordenación, y panel de detalle del alimento. |
+| **Recetas Sugeridas** | `#/recetas` | **Sí** | Listado de recetas compatibles al 100 % con el stock real, botón "Generar otras recetas" para rotar propuestas y ficha de detalle con pasos de preparación. |
+| **Contacto** | `#/contacto` | No | Formulario de soporte y sugerencias con validación cruzada, cookies para recordar datos y listado de mensajes enviados. |
 
 ---
 
 ## Estructura del Proyecto
 
 ```text
-├── index.html          # Pantalla principal
-├── inventario.html     # Gestión de stock y detalle de alimentos
-├── recetas.html        # Listado de recetas sugeridas
-├── acceso.html         # Inicio de sesión
-├── registro.html       # Registro y gestión CRUD de usuarios
-├── contacto.html       # Soporte, sugerencias y mensajes enviados
+├── index.html          # SPA de página única (todas las vistas: Inicio, Acceso, Registro, Inventario, Recetas, Contacto)
 ├── ayuda.txt           # Guía de conservación de alimentos (cargada en Inicio)
-├── db.json             # Base de datos de la API falsa (json-server)
+├── db.json             # Base de datos de la API falsa (json-server) con categorías, alimentos, usuarios, mensajes y recetas
 ├── css/
 │   └── main.css        # Estilos compilados
 ├── scss/               # Arquitectura ITCSS + BEM
@@ -119,7 +117,9 @@ Sigue estos pasos para arrancar el proyecto en local:
 │   ├── tools/           
 │   └── main.scss         
 ├── js/
-│   ├── almacen.js      # Capa de acceso a datos con fetch contra json-server
+│   ├── almacen.js      # Capa de acceso a datos con fetch contra json-server y gestión de sesión en sessionStorage
+│   ├── enrutador.js    # Clase ES6 Enrutador: navegación SPA por hash, rutas protegidas y renderizado de vistas
+│   ├── recetas.js      # Motor de sugerencia de recetas: cruce de ingredientes con stock, filtro estricto al 100 % y rotación de propuestas
 │   ├── validacion.js   # Funciones de validación de formularios
 │   ├── ui.js           # Funciones de renderizado en el DOM
 │   ├── main.js         # Punto de entrada, eventos, cookies y sesión
@@ -127,6 +127,7 @@ Sigue estos pasos para arrancar el proyecto en local:
 ├── BRIEF.md            # Brief órbita 1
 ├── ORBITA2.md          # Sistema visual órbita 2
 ├── CHANGELOG.md        
+├── DECISIONES.md       # Decisiones de arquitectura y documentación POO del Hito 4
 ├── README.md           
 ├── eslint.config.js    # Configuración de ESLint
 ├── .vscode/
@@ -252,6 +253,31 @@ GET ./ayuda.txt
 - **Formato de la respuesta:** texto plano (`text/plain`), leído con `respuesta.text()` e insertado directamente en el DOM respetando los saltos de línea (`white-space: pre-line`).
 
 En resumen: las peticiones a la API (`/alimentos`, `/usuarios`, etc.) intercambian datos estructurados en JSON con parámetros de filtrado en la URL y cuerpos serializados, mientras que la petición a `ayuda.txt` es una recuperación de contenido estático sin parámetros ni cuerpo, leída como texto plano.
+
+---
+
+## Hito 4: SPA de página única
+
+En este hito se ha convertido la aplicación multipágina (seis archivos `.html`) en una **SPA completa dentro de un único `index.html`**, manteniendo todo lo de los hitos anteriores (json-server en `db.json`, validaciones, CRUD de usuarios/mensajes/alimentos y sesión en `sessionStorage`) y completando la vista pendiente de Recetas Sugeridas.
+
+### Qué se ha hecho
+
+1. **Enrutador propio como clase ES6** (`js/enrutador.js`): navegación por hash (`#/inventario`, `#/recetas`, etc.) sin recargar la página. El enrutador usa propiedades privadas (`#`), inyección de dependencias para el guardia de sesión y mantiene la vista al recargar o pegar una URL directa.
+2. **Vistas protegidas**: Mi Inventario (`#/inventario`) y Recetas Sugeridas (`#/recetas`) requieren sesión activa y redirigen a Acceso (`#/acceso`) si no la hay. Inicio, Acceso, Registro y Contacto son públicas.
+3. **Colección `recetas` en `db.json`**: 11 recetas que usan ingredientes del stock real, incluyendo 3 recetas con ingredientes no disponibles inicialmente (Pimiento Rojo, Pan Rallado, Limón) para probar la reactividad del motor.
+4. **Motor de sugerencia simulado** (`js/recetas.js`): cruce en JavaScript entre los ingredientes de cada receta y el stock real de `/alimentos`, con normalización de textos (minúsculas y sin tildes), filtro estricto al 100 % (solo se sugieren recetas cuyos ingredientes están todos disponibles), botón "Generar otras recetas" que rota propuestas sin repetir hasta agotarlas, y ficha de detalle de cada receta con pasos de preparación y desglose de ingredientes.
+5. **Limpieza**: eliminados los 5 archivos `.html` antiguos (`acceso.html`, `contacto.html`, `inventario.html`, `recetas.html`, `registro.html`); todos los enlaces internos usan rutas con hash.
+
+### Mapa completo de rutas
+
+| Ruta | Vista | ¿Pide sesión? | Redirige a `#/acceso` si no hay sesión |
+| :--- | :--- | :--- | :--- |
+| `#/` | Inicio | No | No |
+| `#/acceso` | Acceso | No | No |
+| `#/registro` | Registro | No | No |
+| `#/inventario` | Mi Inventario | **Sí** | Sí |
+| `#/recetas` | Recetas Sugeridas | **Sí** | Sí |
+| `#/contacto` | Contacto | No | No |
 
 # 👤 Autor
 * **Alumno:** Cristian Carrasco Jiménez

@@ -172,7 +172,7 @@ function crearContenedorSesion(usuario) {
 
 function crearBotonAccion() {
   const boton = document.createElement("a");
-  boton.href = "acceso.html";
+  boton.href = "#/acceso";
   boton.className = "cabecera__accion boton boton--secundario boton--mediano";
   boton.textContent = "Iniciar sesión";
   return boton;
