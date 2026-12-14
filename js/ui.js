@@ -20,11 +20,12 @@ export function renderizarListadoAlimentos(contenedor, alimentos, categorias, pa
     li.className = "o-cuadricula__item";
 
     const nombreCategoria = obtenerNombreCategoria(categorias, alimento.categoriaId);
+    const imagenSrc = alimento.imagen || "";
 
     li.innerHTML = `
       <article class="tarjeta-alimento" data-id="${alimento.id}">
         <figure class="tarjeta-alimento__imagen">
-          <img src="" alt="${alimento.nombre}">
+          <img src="${imagenSrc}" alt="${alimento.nombre}" class="tarjeta-alimento__imagen-img">
         </figure>
         <h3 class="tarjeta-alimento__nombre">${alimento.nombre}</h3>
         <p class="tarjeta-alimento__categoria">${nombreCategoria}</p>
@@ -63,16 +64,21 @@ export function renderizarDetalleAlimento(contenedorDetalle, alimento, categoria
         <h2 class="ficha-detalle__titulo">${alimento.nombre}</h2>
         <span class="ficha-detalle__etiqueta">${nombreCategoria}</span>
       </header>
-      <dl class="ficha-detalle__datos">
-        <dt>Cantidad disponible:</dt>
-        <dd>${alimento.cantidad}</dd>
-        <dt>Ubicación:</dt>
-        <dd>${alimento.ubicacion}</dd>
-        <dt>Fecha de caducidad:</dt>
-        <dd>${alimento.caducidad}</dd>
-        <dt>Notas:</dt>
-        <dd>${alimento.notas}</dd>
-      </dl>
+      <section class="ficha-detalle__cuerpo">
+        <dl class="ficha-detalle__datos">
+          <dt>Cantidad disponible:</dt>
+          <dd>${alimento.cantidad}</dd>
+          <dt>Ubicación:</dt>
+          <dd>${alimento.ubicacion}</dd>
+          <dt>Fecha de caducidad:</dt>
+          <dd>${alimento.caducidad}</dd>
+          <dt>Notas:</dt>
+          <dd>${alimento.notas}</dd>
+        </dl>
+        <figure class="ficha-detalle__imagen">
+          <img src="${alimento.imagen || "img/chef-hat.svg"}" alt="${alimento.nombre}" class="ficha-detalle__imagen-img">
+        </figure>
+      </section>
     </article>
   `;
   contenedorDetalle.hidden = false;

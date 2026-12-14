@@ -484,6 +484,9 @@
         li.innerHTML =
           "<article class=\"tarjeta-receta\" data-id=\"" + c.receta.id + "\">" +
           "<section class=\"tarjeta-receta__contenido\">" +
+          "<figure class=\"tarjeta-receta__ilustracion\">" +
+          "<img src=\"" + (c.receta.imagen || 'img/chef-hat.svg') + "\" alt=\"" + c.receta.titulo + "\" class=\"tarjeta-receta__imagen-img\">" +
+          "</figure>" +
           "<section class=\"tarjeta-receta__info\">" +
           "<h3 class=\"tarjeta-receta__titulo\">" + c.receta.titulo + "</h3>" +
           "<p class=\"tarjeta-receta__meta\">" + c.receta.tiempo + " min · " + c.receta.dificultad + "</p>" +

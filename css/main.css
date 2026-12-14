@@ -259,7 +259,7 @@ h3 {
 }
 
 .tarjeta-alimento__imagen {
-  height: 90px;
+  height: 120px;
   background-color: var(--color-primario-tinte-hover);
   border-radius: 10px;
   display: flex;
@@ -653,11 +653,31 @@ h3 {
    7. RECETAS SUGERIDAS
    ========================================================================== */
 
-/* Tarjeta de receta: título/meta/ingredientes a la izquierda, botón a la derecha */
+/* Imágenes de tarjeta: mismo tamaño en todas las cards */
+.tarjeta-alimento__imagen-img,
+.tarjeta-receta__imagen-img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radio-tarjeta);
+  display: block;
+}
+
+.tarjeta-receta__ilustracion {
+  width: 140px;
+  height: 95px;
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+  background-color: var(--color-primario-tinte-hover);
+  margin: 0;
+}
+
+/* Tarjeta de receta: grid de 3 columnas en escritorio */
 .tarjeta-receta__contenido {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
 }
 
 .tarjeta-receta__titulo {
@@ -685,25 +705,29 @@ h3 {
 }
 
 .btn-ver-receta {
-  align-self: flex-start;
-  width: 100%;
+  align-self: center;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1.75rem;
+  min-width: 150px;
+  text-align: center;
 }
 
-/* En pantallas anchas, la tarjeta se organiza en dos columnas */
-@media (min-width: 600px) {
+/* En móvil estrecho, apilar en una columna */
+@media (max-width: 599px) {
   .tarjeta-receta__contenido {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .tarjeta-receta__ilustracion {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
   }
 
   .btn-ver-receta {
-    align-self: center;
-    width: auto;
-    height: 48px;
-    padding-inline: 24px;
+    width: 100%;
   }
 }
 
@@ -743,4 +767,34 @@ h3 {
 #detalle-receta .ficha-detalle__acciones {
   margin-top: 20px;
   text-align: right;
+}
+
+/* Ficha de detalle de alimento: datos a la izquierda, imagen a la derecha */
+.ficha-detalle__cuerpo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.ficha-detalle__imagen-img {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: var(--radio-tarjeta);
+}
+
+/* En móvil estrecho, apilar datos e imagen en una columna */
+@media (max-width: 599px) {
+  .ficha-detalle__cuerpo {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .ficha-detalle__imagen-img {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+  }
 }

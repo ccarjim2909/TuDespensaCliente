@@ -25,6 +25,7 @@
     {
       "id": 1,
       "nombre": "Huevos",
+      "imagen": "img/huevos.jpg",
       "categoriaId": 1,
       "cantidad": "6 unidades",
       "caducidad": "2026-11-28",
@@ -34,6 +35,7 @@
     {
       "id": 2,
       "nombre": "Tomate Frito",
+      "imagen": "img/tomate-frito.jpg",
       "categoriaId": 3,
       "cantidad": "1 bote (400g)",
       "caducidad": "2027-03-15",
@@ -43,6 +45,7 @@
     {
       "id": 3,
       "nombre": "Orégano",
+      "imagen": "img/oregano.jpg",
       "categoriaId": 3,
       "cantidad": "1 frasco",
       "caducidad": "2027-08-01",
@@ -52,6 +55,7 @@
     {
       "id": 4,
       "nombre": "Patatas",
+      "imagen": "img/patatas.jpg",
       "categoriaId": 2,
       "cantidad": "1.5 kg",
       "caducidad": "2026-12-05",
@@ -61,6 +65,7 @@
     {
       "id": 5,
       "nombre": "Leche Entera",
+      "imagen": "img/leche.jpg",
       "categoriaId": 1,
       "cantidad": "2 bricks (1L)",
       "caducidad": "2026-12-20",
@@ -70,6 +75,7 @@
     {
       "id": 6,
       "nombre": "Arroz Redondo",
+      "imagen": "img/arroz.jpg",
       "categoriaId": 4,
       "cantidad": "1 paquete (1kg)",
       "caducidad": "2027-06-10",
@@ -79,6 +85,7 @@
     {
       "id": 7,
       "nombre": "Cebolla Dulce",
+      "imagen": "img/cebolla.jpg",
       "categoriaId": 2,
       "cantidad": "3 unidades",
       "caducidad": "2026-11-30",
@@ -88,6 +95,7 @@
     {
       "id": 8,
       "nombre": "Pechuga de Pollo",
+      "imagen": "img/pechuga-pollo.jpg",
       "categoriaId": 5,
       "cantidad": "500 g",
       "caducidad": "2026-11-22",
@@ -97,6 +105,7 @@
     {
       "id": 9,
       "nombre": "Queso Rallado",
+      "imagen": "img/queso-rallado.jpg",
       "categoriaId": 1,
       "cantidad": "1 bolsa (200g)",
       "caducidad": "2026-12-12",
@@ -106,6 +115,7 @@
     {
       "id": 10,
       "nombre": "Aceite de Oliva Virgen Extra",
+      "imagen": "img/aceite.jpg",
       "categoriaId": 3,
       "cantidad": "750 ml",
       "caducidad": "2027-09-01",
@@ -115,6 +125,7 @@
     {
       "id": 11,
       "nombre": "Zanahorias",
+      "imagen": "img/zanahorias.jpg",
       "categoriaId": 2,
       "cantidad": "3 unidades",
       "caducidad": "2026-11-28",
@@ -124,6 +135,7 @@
     {
       "id": 12,
       "nombre": "Macarrones",
+      "imagen": "img/macarrones.jpg",
       "categoriaId": 4,
       "cantidad": "1 paquete (500g)",
       "caducidad": "2027-05-15",
@@ -133,6 +145,7 @@
     {
       "id": 13,
       "nombre": "Atún en lata",
+      "imagen": "img/atun-lata.jpg",
       "categoriaId": 5,
       "cantidad": "3 latas",
       "caducidad": "2028-04-10",
@@ -154,6 +167,7 @@
     {
       "id": 1,
       "titulo": "Tortilla de patatas con tomate",
+      "imagen": "img/tortilla.jpg",
       "tiempo": 15,
       "dificultad": "Fácil",
       "ingredientes": ["Huevos", "Patatas", "Tomate Frito", "Orégano", "Aceite de Oliva Virgen Extra"],
@@ -168,6 +182,7 @@
     {
       "id": 2,
       "titulo": "Arroz con pollo y verduras",
+      "imagen": "img/arroz-pollo-verduras.jpg",
       "tiempo": 30,
       "dificultad": "Media",
       "ingredientes": ["Arroz Redondo", "Pechuga de Pollo", "Cebolla Dulce", "Zanahorias", "Aceite de Oliva Virgen Extra"],
@@ -182,6 +197,7 @@
     {
       "id": 3,
       "titulo": "Macarrones con atún y queso",
+      "imagen": "img/macarrone-atun-queso.jpg",
       "tiempo": 20,
       "dificultad": "Fácil",
       "ingredientes": ["Macarrones", "Atún en lata", "Queso Rallado", "Tomate Frito"],
@@ -196,6 +212,7 @@
     {
       "id": 4,
       "titulo": "Ensalada de pollo",
+      "imagen": "img/ensalada-pollo.jpg",
       "tiempo": 12,
       "dificultad": "Fácil",
       "ingredientes": ["Pechuga de Pollo", "Zanahorias", "Cebolla Dulce", "Aceite de Oliva Virgen Extra"],
@@ -209,6 +226,7 @@
     {
       "id": 5,
       "titulo": "Puré de patatas",
+      "imagen": "img/pure-patatas.jpg",
       "tiempo": 25,
       "dificultad": "Fácil",
       "ingredientes": ["Patatas", "Leche Entera", "Queso Rallado", "Aceite de Oliva Virgen Extra"],
@@ -223,6 +241,7 @@
     {
       "id": 6,
       "titulo": "Revuelto de huevos con zanahorias",
+      "imagen": "img/revuelto-huevos-zanahorias.jpg",
       "tiempo": 10,
       "dificultad": "Fácil",
       "ingredientes": ["Huevos", "Zanahorias", "Cebolla Dulce", "Orégano"],
@@ -236,6 +255,7 @@
     {
       "id": 7,
       "titulo": "Pollo al horno con patatas",
+      "imagen": "img/pollo-horno-patatas.jpg",
       "tiempo": 40,
       "dificultad": "Media",
       "ingredientes": ["Pechuga de Pollo", "Patatas", "Cebolla Dulce", "Orégano", "Aceite de Oliva Virgen Extra"],
@@ -250,6 +270,7 @@
     {
       "id": 8,
       "titulo": "Macarrones con atún",
+      "imagen": "img/macarrones-atun.jpg",
       "tiempo": 18,
       "dificultad": "Fácil",
       "ingredientes": ["Macarrones", "Atún en lata", "Tomate Frito", "Orégano"],
@@ -264,6 +285,7 @@
     {
       "id": 9,
       "titulo": "Pasta con pimiento rojo",
+      "imagen": "img/chef-hat.svg",
       "tiempo": 20,
       "dificultad": "Fácil",
       "ingredientes": ["Macarrones", "Pimiento Rojo", "Orégano", "Aceite de Oliva Virgen Extra"],
@@ -277,6 +299,7 @@
     {
       "id": 10,
       "titulo": "Pan tostado con limón",
+      "imagen": "img/chef-hat.svg",
       "tiempo": 5,
       "dificultad": "Muy fácil",
       "ingredientes": ["Pan Rallado", "Limón", "Aceite de Oliva Virgen Extra"],
@@ -289,6 +312,7 @@
     {
       "id": 11,
       "titulo": "Pollo al limón",
+      "imagen": "img/chef-hat.svg",
       "tiempo": 35,
       "dificultad": "Media",
       "ingredientes": ["Pechuga de Pollo", "Limón", "Orégano", "Aceite de Oliva Virgen Extra"],
