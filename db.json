@@ -151,6 +151,14 @@
       "caducidad": "2028-04-10",
       "ubicacion": "Despensa",
       "notas": "Atún claro en aceite de oliva"
+    },
+    {
+      "nombre": "Pimiento Rojo",
+      "categoriaId": 2,
+      "cantidad": "1 kg",
+      "caducidad": "2222-11-11",
+      "ubicacion": "Nevera",
+      "id": 14
     }
   ],
   "usuarios": [
@@ -160,6 +168,27 @@
       "fechaNacimiento": "1999-11-10",
       "condiciones": true,
       "id": 4
+    },
+    {
+      "usuario": "cris_prueba3",
+      "email": "cris_prueba3@prueba.com",
+      "fechaNacimiento": "1999-11-10",
+      "condiciones": true,
+      "id": 5
+    },
+    {
+      "usuario": "cris_prueba4",
+      "email": "cris_prueba4@prueba.com",
+      "fechaNacimiento": "1999-11-10",
+      "condiciones": true,
+      "id": 6
+    },
+    {
+      "usuario": "cris_prueba5",
+      "email": "cris_prueba5@prueba.com",
+      "fechaNacimiento": "1999-11-10",
+      "condiciones": true,
+      "id": 7
     }
   ],
   "mensajes": [],
@@ -170,7 +199,13 @@
       "imagen": "img/tortilla.jpg",
       "tiempo": 15,
       "dificultad": "Fácil",
-      "ingredientes": ["Huevos", "Patatas", "Tomate Frito", "Orégano", "Aceite de Oliva Virgen Extra"],
+      "ingredientes": [
+        "Huevos",
+        "Patatas",
+        "Tomate Frito",
+        "Orégano",
+        "Aceite de Oliva Virgen Extra"
+      ],
       "pasos": [
         "Pela y corta las patatas en rodajas finas.",
         "Bate los huevos con un poco de orégano.",
@@ -185,7 +220,13 @@
       "imagen": "img/arroz-pollo-verduras.jpg",
       "tiempo": 30,
       "dificultad": "Media",
-      "ingredientes": ["Arroz Redondo", "Pechuga de Pollo", "Cebolla Dulce", "Zanahorias", "Aceite de Oliva Virgen Extra"],
+      "ingredientes": [
+        "Arroz Redondo",
+        "Pechuga de Pollo",
+        "Cebolla Dulce",
+        "Zanahorias",
+        "Aceite de Oliva Virgen Extra"
+      ],
       "pasos": [
         "Pica la cebolla dulce y las zanahorias en trozos pequeños.",
         "Corta la pechuga de pollo en dados.",
@@ -200,7 +241,12 @@
       "imagen": "img/macarrone-atun-queso.jpg",
       "tiempo": 20,
       "dificultad": "Fácil",
-      "ingredientes": ["Macarrones", "Atún en lata", "Queso Rallado", "Tomate Frito"],
+      "ingredientes": [
+        "Macarrones",
+        "Atún en lata",
+        "Queso Rallado",
+        "Tomate Frito"
+      ],
       "pasos": [
         "Cuece los macarrones en agua con sal según el paquete.",
         "Escurre los macarrones y reserva.",
@@ -215,7 +261,12 @@
       "imagen": "img/ensalada-pollo.jpg",
       "tiempo": 12,
       "dificultad": "Fácil",
-      "ingredientes": ["Pechuga de Pollo", "Zanahorias", "Cebolla Dulce", "Aceite de Oliva Virgen Extra"],
+      "ingredientes": [
+        "Pechuga de Pollo",
+        "Zanahorias",
+        "Cebolla Dulce",
+        "Aceite de Oliva Virgen Extra"
+      ],
       "pasos": [
         "Corta la pechuga de pollo en tiras y cocina a la plancha con un poco de aceite.",
         "Ralla las zanahorias y pica la cebolla dulce en trozos pequeños.",
@@ -229,7 +280,12 @@
       "imagen": "img/pure-patatas.jpg",
       "tiempo": 25,
       "dificultad": "Fácil",
-      "ingredientes": ["Patatas", "Leche Entera", "Queso Rallado", "Aceite de Oliva Virgen Extra"],
+      "ingredientes": [
+        "Patatas",
+        "Leche Entera",
+        "Queso Rallado",
+        "Aceite de Oliva Virgen Extra"
+      ],
       "pasos": [
         "Pela y corta las patatas en trozos.",
         "Cuece las patatas en agua con sal hasta que estén tiernas.",
@@ -244,7 +300,12 @@
       "imagen": "img/revuelto-huevos-zanahorias.jpg",
       "tiempo": 10,
       "dificultad": "Fácil",
-      "ingredientes": ["Huevos", "Zanahorias", "Cebolla Dulce", "Orégano"],
+      "ingredientes": [
+        "Huevos",
+        "Zanahorias",
+        "Cebolla Dulce",
+        "Orégano"
+      ],
       "pasos": [
         "Ralla las zanahorias y pica la cebolla dulce.",
         "Sofríe las verduras con un poco de aceite durante 5 minutos.",
@@ -258,7 +319,13 @@
       "imagen": "img/pollo-horno-patatas.jpg",
       "tiempo": 40,
       "dificultad": "Media",
-      "ingredientes": ["Pechuga de Pollo", "Patatas", "Cebolla Dulce", "Orégano", "Aceite de Oliva Virgen Extra"],
+      "ingredientes": [
+        "Pechuga de Pollo",
+        "Patatas",
+        "Cebolla Dulce",
+        "Orégano",
+        "Aceite de Oliva Virgen Extra"
+      ],
       "pasos": [
         "Corta las patatas en rodajas gruesas y la pechuga de pollo en trozos grandes.",
         "Pica la cebolla dulce en trozos.",
@@ -273,7 +340,12 @@
       "imagen": "img/macarrones-atun.jpg",
       "tiempo": 18,
       "dificultad": "Fácil",
-      "ingredientes": ["Macarrones", "Atún en lata", "Tomate Frito", "Orégano"],
+      "ingredientes": [
+        "Macarrones",
+        "Atún en lata",
+        "Tomate Frito",
+        "Orégano"
+      ],
       "pasos": [
         "Cuece los macarrones en agua con sal.",
         "Escurre y reserva.",
@@ -288,7 +360,12 @@
       "imagen": "img/chef-hat.svg",
       "tiempo": 20,
       "dificultad": "Fácil",
-      "ingredientes": ["Macarrones", "Pimiento Rojo", "Orégano", "Aceite de Oliva Virgen Extra"],
+      "ingredientes": [
+        "Macarrones",
+        "Pimiento Rojo",
+        "Orégano",
+        "Aceite de Oliva Virgen Extra"
+      ],
       "pasos": [
         "Cuece los macarrones en agua con sal.",
         "Lava y corta el pimiento rojo en tiras.",
@@ -302,7 +379,11 @@
       "imagen": "img/chef-hat.svg",
       "tiempo": 5,
       "dificultad": "Muy fácil",
-      "ingredientes": ["Pan Rallado", "Limón", "Aceite de Oliva Virgen Extra"],
+      "ingredientes": [
+        "Pan Rallado",
+        "Limón",
+        "Aceite de Oliva Virgen Extra"
+      ],
       "pasos": [
         "Tuesta el pan rallado en una sartén con un poco de aceite.",
         "Ralla la piel del limón sobre el pan tostado.",
@@ -315,7 +396,12 @@
       "imagen": "img/chef-hat.svg",
       "tiempo": 35,
       "dificultad": "Media",
-      "ingredientes": ["Pechuga de Pollo", "Limón", "Orégano", "Aceite de Oliva Virgen Extra"],
+      "ingredientes": [
+        "Pechuga de Pollo",
+        "Limón",
+        "Orégano",
+        "Aceite de Oliva Virgen Extra"
+      ],
       "pasos": [
         "Corta la pechuga de pollo en filetes.",
         "Exprime el limón y mezcla el jugo con orégano y aceite de oliva.",

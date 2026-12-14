@@ -332,6 +332,8 @@ async function inicializarInventario() {
     return;
   }
 
+  inventarioInicializado = true;
+
   const listaStock = document.getElementById("lista-alimentos");
   const contadorStock = document.querySelector(".inventario-stock__contador");
   const panelDetalle = document.querySelector("#detalle-alimento");
@@ -536,9 +538,8 @@ async function inicializarInventario() {
     });
   }
 
+  await cargarAlimentos();
   aplicarRestriccionesSesion();
-  recargarInventario = cargarAlimentos;
-  inventarioInicializado = true;
 }
 
 async function inicializarRegistro() {
