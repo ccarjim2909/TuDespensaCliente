@@ -33,11 +33,9 @@ export function renderizarListadoAlimentos(contenedor, alimentos, categorias, pa
       </article>
     `;
 
-    const articulo = li.querySelector(".tarjeta-alimento");
-    articulo.addEventListener("click", (evento) => {
-      if (evento.target.closest(".tarjeta-alimento__borrar")) {
-        return;
-      }
+    const btnDetalle = li.querySelector(".tarjeta-alimento__detalle");
+    btnDetalle.addEventListener("click", (evento) => {
+      evento.stopPropagation();
       renderizarDetalleAlimento(panelDetalle, alimento, categorias);
       panelDetalle.scrollIntoView({ behavior: "smooth" });
     });

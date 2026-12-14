@@ -648,3 +648,99 @@ h3 {
   font-weight: 500;
   text-decoration: underline;
 }
+
+/* ==========================================================================
+   7. RECETAS SUGERIDAS
+   ========================================================================== */
+
+/* Tarjeta de receta: título/meta/ingredientes a la izquierda, botón a la derecha */
+.tarjeta-receta__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tarjeta-receta__titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-acento);
+  margin: 0;
+}
+
+.tarjeta-receta__meta {
+  font-size: 0.8125rem;
+  opacity: 0.85;
+  margin: 0;
+}
+
+.tarjeta-receta__ingredientes {
+  font-size: 0.8125rem;
+  margin: 0;
+}
+
+.tarjeta-receta__faltantes {
+  font-size: 0.8125rem;
+  margin: 0;
+  color: var(--color-estado-error);
+}
+
+.btn-ver-receta {
+  align-self: flex-start;
+  width: 100%;
+}
+
+/* En pantallas anchas, la tarjeta se organiza en dos columnas */
+@media (min-width: 600px) {
+  .tarjeta-receta__contenido {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .btn-ver-receta {
+    align-self: center;
+    width: auto;
+    height: 48px;
+    padding-inline: 24px;
+  }
+}
+
+/* Ficha de detalle de receta: separación del botón de acciones inferior */
+#detalle-receta {
+  margin-bottom: 2rem;
+}
+
+/* Espaciado interno de la ficha de detalle de receta */
+#detalle-receta .ficha-detalle__datos {
+  margin-top: 12px;
+  margin-bottom: 20px;
+}
+
+#detalle-receta .ficha-detalle__datos dd {
+  margin-bottom: 8px;
+}
+
+#detalle-receta h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-acento);
+}
+
+#detalle-receta ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+#detalle-receta li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+#detalle-receta .ficha-detalle__acciones {
+  margin-top: 20px;
+  text-align: right;
+}

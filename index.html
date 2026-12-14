@@ -484,10 +484,12 @@
         li.innerHTML =
           "<article class=\"tarjeta-receta\" data-id=\"" + c.receta.id + "\">" +
           "<section class=\"tarjeta-receta__contenido\">" +
+          "<section class=\"tarjeta-receta__info\">" +
           "<h3 class=\"tarjeta-receta__titulo\">" + c.receta.titulo + "</h3>" +
           "<p class=\"tarjeta-receta__meta\">" + c.receta.tiempo + " min · " + c.receta.dificultad + "</p>" +
           "<p class=\"tarjeta-receta__ingredientes\">Usa: " + c.ingredientesEnStock.join(", ") + "</p>" +
           (c.ingredientesFaltantes.length > 0 ? "<p class=\"tarjeta-receta__faltantes\">Faltan: " + c.ingredientesFaltantes.join(", ") + "</p>" : "") +
+          "</section>" +
           "<button type=\"button\" class=\"tarjeta-alimento__detalle boton boton--secundario boton--pequeno btn-ver-receta\" data-id=\"" + c.receta.id + "\">Ver receta</button>" +
           "</section>" +
           "</article>";
@@ -521,7 +523,9 @@
         "<ol>" +
         r.pasos.map(function (p, i) { return "<li>" + p + "</li>"; }).join("") +
         "</ol>" +
+        "<footer class=\"ficha-detalle__acciones\">" +
         "<button type=\"button\" class=\"boton boton--secundario boton--mediano\" id=\"btn-cerrar-detalle-receta\">Cerrar detalle</button>" +
+        "</footer>" +
         "</article>";
       document.getElementById("btn-cerrar-detalle-receta").addEventListener("click", () => {
         detalle.hidden = true;
