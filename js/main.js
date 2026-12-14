@@ -323,8 +323,16 @@ async function inicializarAcceso() {
 }
 
 
+let inventarioInicializado = false;
+
 async function inicializarInventario() {
-  const listaStock = document.querySelector(".o-cuadricula");
+  if (inventarioInicializado) {
+    await cargarAlimentos();
+    aplicarRestriccionesSesion();
+    return;
+  }
+
+  const listaStock = document.getElementById("lista-alimentos");
   const contadorStock = document.querySelector(".inventario-stock__contador");
   const panelDetalle = document.querySelector("#detalle-alimento");
 
@@ -530,6 +538,7 @@ async function inicializarInventario() {
 
   aplicarRestriccionesSesion();
   recargarInventario = cargarAlimentos;
+  inventarioInicializado = true;
 }
 
 async function inicializarRegistro() {
@@ -896,5 +905,6 @@ export {
   inicializarInventario,
   inicializarRegistro,
   inicializarContacto,
-  inicializarAcceso
+  inicializarAcceso,
+  aplicarRestriccionesSesion
 };

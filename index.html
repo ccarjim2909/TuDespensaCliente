@@ -240,7 +240,7 @@
             </select>
           </div>
         </section>
-        <ul class="o-cuadricula"></ul>
+        <ul id="lista-alimentos" class="o-cuadricula"></ul>
       </section>
       <section id="detalle-alimento" class="inventario-detalle" hidden></section>
       <footer class="inventario-acciones">
@@ -410,6 +410,132 @@
 
     window.actualizarCabeceraSesionSPA = actualizarCabeceraSesion;
 
+    let indiceRotacionRecetas = 0;
+    let recetasCompatiblesActual = [];
+
+    async function renderizarVistaRecetas() {
+      const lista = document.getElementById("lista-recetas");
+      const contador = document.getElementById("contador-recetas");
+      const detalle = document.getElementById("detalle-receta");
+      const btn = document.getElementById("btn-generar-otras-recetas");
+
+      if (!lista) {
+        return;
+      }
+
+      try {
+        lista.innerHTML = "";
+        detalle.hidden = true;
+
+        const [recetas, alimentos] = await Promise.all([
+          obtenerRecetas(),
+          obtenerAlimentosStock()
+        ]);
+
+        if (alimentos.length === 0) {
+          lista.innerHTML = "<li class=\"o-cuadricula__item\"><p class=\"listado__estado listado__estado--error\">Tu despensa está vacía. Añade alimentos en Mi Inventario para ver recetas sugeridas.</p></li>";
+          if (contador) {
+            contador.textContent = "0 recetas";
+          }
+          btn.disabled = true;
+          return;
+        }
+
+        recetasCompatiblesActual = filtrarRecetasCompatibles(recetas, alimentos);
+
+        if (recetasCompatiblesActual.length === 0) {
+          lista.innerHTML = "<li class=\"o-cuadricula__item\"><p class=\"listado__estado listado__estado--error\">No hay recetas compatibles con tu stock actual. Añade más ingredientes en Mi Inventario.</p></li>";
+          if (contador) {
+            contador.textContent = "0 recetas";
+          }
+          btn.disabled = true;
+          return;
+        }
+
+        btn.disabled = false;
+        btn.onclick = mostrarTandaRecetas;
+        indiceRotacionRecetas = 0;
+        mostrarTandaRecetas();
+      } catch (error) {
+        lista.innerHTML = "<li class=\"o-cuadricula__item\"><p class=\"listado__estado listado__estado--error\">No se pudieron cargar las recetas. Comprueba que la API está encendida.</p></li>";
+      }
+    }
+
+    function mostrarTandaRecetas() {
+      const lista = document.getElementById("lista-recetas");
+      const contador = document.getElementById("contador-recetas");
+
+      if (!recetasCompatiblesActual || recetasCompatiblesActual.length === 0) {
+        return;
+      }
+
+      const { tanda, siguienteIndice } = rotarRecetas(recetasCompatiblesActual, indiceRotacionRecetas, 3);
+      indiceRotacionRecetas = siguienteIndice;
+
+      lista.innerHTML = "";
+      if (contador) {
+        contador.textContent = tanda.length + " de " + recetasCompatiblesActual.length + " recetas";
+      }
+
+      for (let i = 0; i < tanda.length; i = i + 1) {
+        const c = tanda[i];
+        const li = document.createElement("li");
+        li.className = "lista-recetas__item";
+        li.innerHTML =
+          "<article class=\"tarjeta-receta\" data-id=\"" + c.receta.id + "\">" +
+          "<section class=\"tarjeta-receta__contenido\">" +
+          "<h3 class=\"tarjeta-receta__titulo\">" + c.receta.titulo + "</h3>" +
+          "<p class=\"tarjeta-receta__meta\">" + c.receta.tiempo + " min · " + c.receta.dificultad + "</p>" +
+          "<p class=\"tarjeta-receta__ingredientes\">Usa: " + c.ingredientesEnStock.join(", ") + "</p>" +
+          (c.ingredientesFaltantes.length > 0 ? "<p class=\"tarjeta-receta__faltantes\">Faltan: " + c.ingredientesFaltantes.join(", ") + "</p>" : "") +
+          "<button type=\"button\" class=\"tarjeta-alimento__detalle boton boton--secundario boton--pequeno btn-ver-receta\" data-id=\"" + c.receta.id + "\">Ver receta</button>" +
+          "</section>" +
+          "</article>";
+        const btnVer = li.querySelector(".btn-ver-receta");
+        btnVer.addEventListener("click", (evento) => {
+          evento.stopPropagation();
+          mostrarDetalleReceta(c);
+        });
+        lista.appendChild(li);
+      }
+    }
+
+    function mostrarDetalleReceta(compatibilidad) {
+      const detalle = document.getElementById("detalle-receta");
+      const r = compatibilidad.receta;
+      detalle.hidden = false;
+      detalle.innerHTML =
+        "<article class=\"ficha-detalle\">" +
+        "<header class=\"ficha-detalle__cabecera\">" +
+        "<h2 class=\"ficha-detalle__titulo\">" + r.titulo + "</h2>" +
+        "<span class=\"ficha-detalle__etiqueta\">" + r.tiempo + " min · " + r.dificultad + "</span>" +
+        "</header>" +
+        "<dl class=\"ficha-detalle__datos\">" +
+        "<dt>Ingredientes:</dt>" +
+        "<dd>" + r.ingredientes.join(", ") + "</dd>" +
+        "<dt>En tu despensa:</dt>" +
+        "<dd>" + compatibilidad.ingredientesEnStock.join(", ") + "</dd>" +
+        (compatibilidad.ingredientesFaltantes.length > 0 ? "<dt>Faltan:</dt><dd>" + compatibilidad.ingredientesFaltantes.join(", ") + "</dd>" : "") +
+        "</dl>" +
+        "<h3>Pasos de preparación</h3>" +
+        "<ol>" +
+        r.pasos.map(function (p, i) { return "<li>" + p + "</li>"; }).join("") +
+        "</ol>" +
+        "<button type=\"button\" class=\"boton boton--secundario boton--mediano\" id=\"btn-cerrar-detalle-receta\">Cerrar detalle</button>" +
+        "</article>";
+      document.getElementById("btn-cerrar-detalle-receta").addEventListener("click", () => {
+        detalle.hidden = true;
+      });
+    }
+
+    enrutador.onNavigate((idVista) => {
+      if (idVista === "vista-inventario") {
+        inicializarInventario();
+      } else if (idVista === "vista-recetas") {
+        renderizarVistaRecetas();
+      }
+    });
+
     enrutador.iniciar();
     actualizarCabeceraSesion();
 
@@ -417,7 +543,8 @@
       inicializarInventario(),
       inicializarRegistro(),
       inicializarContacto(),
-      inicializarAcceso()
+      inicializarAcceso(),
+      renderizarVistaRecetas()
     ]);
   </script>
 

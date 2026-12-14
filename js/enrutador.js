@@ -3,6 +3,7 @@ export class Enrutador {
   #rutas = new Map();
   #guardia = null;
   #rutasProtegidas = new Set();
+  #onNavigate = null;
 
   constructor(contenedorSelector) {
     this.#contenedor = document.querySelector(contenedorSelector);
@@ -13,6 +14,10 @@ export class Enrutador {
 
   registrar(ruta, idVista) {
     this.#rutas.set(ruta, idVista);
+  }
+
+  onNavigate(fn) {
+    this.#onNavigate = fn;
   }
 
   registrarGuardia(fn) {
@@ -43,6 +48,9 @@ export class Enrutador {
     const idVista = this.#rutas.get(ruta) || this.#rutas.get("/");
     if (idVista) {
       this.#actualizarVista(idVista);
+      if (this.#onNavigate) {
+        this.#onNavigate(idVista);
+      }
     }
   }
 
