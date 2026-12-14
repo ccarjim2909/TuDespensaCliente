@@ -265,6 +265,7 @@
           <p class="recetas-propuestas__contador" id="contador-recetas">0 recetas</p>
         </header>
         <ul class="lista-recetas" id="lista-recetas"></ul>
+        <section id="detalle-receta" class="receta-detalle" hidden></section>
       </section>
       <footer class="recetas-acciones">
         <button type="button" id="btn-generar-otras-recetas" class="recetas-acciones__boton boton boton--oscuro boton--grande">Generar otras recetas</button>
@@ -362,6 +363,12 @@
       inicializarContacto,
       inicializarAcceso
     } from "./js/main.js";
+    import {
+      obtenerRecetas,
+      obtenerAlimentosStock,
+      filtrarRecetasCompatibles,
+      rotarRecetas
+    } from "./js/recetas.js";
 
     const enrutador = new Enrutador("#router-outlet");
 

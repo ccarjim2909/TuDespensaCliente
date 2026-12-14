@@ -149,5 +149,155 @@
       "id": 4
     }
   ],
-  "mensajes": []
+  "mensajes": [],
+  "recetas": [
+    {
+      "id": 1,
+      "titulo": "Tortilla de patatas con tomate",
+      "tiempo": 15,
+      "dificultad": "Fácil",
+      "ingredientes": ["Huevos", "Patatas", "Tomate Frito", "Orégano", "Aceite de Oliva Virgen Extra"],
+      "pasos": [
+        "Pela y corta las patatas en rodajas finas.",
+        "Bate los huevos con un poco de orégano.",
+        "Fríe las patatas con aceite de oliva virgen extra hasta que estén tiernas.",
+        "Añade el tomate frito y mezcla.",
+        "Vierte los huevos batidos y cuaja la tortilla a fuego medio."
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Arroz con pollo y verduras",
+      "tiempo": 30,
+      "dificultad": "Media",
+      "ingredientes": ["Arroz Redondo", "Pechuga de Pollo", "Cebolla Dulce", "Zanahorias", "Aceite de Oliva Virgen Extra"],
+      "pasos": [
+        "Pica la cebolla dulce y las zanahorias en trozos pequeños.",
+        "Corta la pechuga de pollo en dados.",
+        "Sofríe la cebolla y las zanahorias con aceite de oliva.",
+        "Añade el pollo y cocina hasta que esté dorado.",
+        "Incorpora el arroz y cubre con caldo o agua. Cocina hasta que el arroz esté en su punto."
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "Macarrones con atún y queso",
+      "tiempo": 20,
+      "dificultad": "Fácil",
+      "ingredientes": ["Macarrones", "Atún en lata", "Queso Rallado", "Tomate Frito"],
+      "pasos": [
+        "Cuece los macarrones en agua con sal según el paquete.",
+        "Escurre los macarrones y reserva.",
+        "En una sartén, calienta el tomate frito.",
+        "Añade el atún desmenuzado y mezcla bien.",
+        "Incorpora los macarrones y espolvorea queso rallado por encima antes de servir."
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "Ensalada de pollo",
+      "tiempo": 12,
+      "dificultad": "Fácil",
+      "ingredientes": ["Pechuga de Pollo", "Zanahorias", "Cebolla Dulce", "Aceite de Oliva Virgen Extra"],
+      "pasos": [
+        "Corta la pechuga de pollo en tiras y cocina a la plancha con un poco de aceite.",
+        "Ralla las zanahorias y pica la cebolla dulce en trozos pequeños.",
+        "Mezcla el pollo con las verduras en un bol.",
+        "Aliña con aceite de oliva virgen extra al gusto."
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "Puré de patatas",
+      "tiempo": 25,
+      "dificultad": "Fácil",
+      "ingredientes": ["Patatas", "Leche Entera", "Queso Rallado", "Aceite de Oliva Virgen Extra"],
+      "pasos": [
+        "Pela y corta las patatas en trozos.",
+        "Cuece las patatas en agua con sal hasta que estén tiernas.",
+        "Escurre y tritura las patatas.",
+        "Añade un chorrito de leche entera y un poco de aceite de oliva mientras remueves.",
+        "Incorpora queso rallado y mezcla hasta obtener un puré cremoso."
+      ]
+    },
+    {
+      "id": 6,
+      "titulo": "Revuelto de huevos con zanahorias",
+      "tiempo": 10,
+      "dificultad": "Fácil",
+      "ingredientes": ["Huevos", "Zanahorias", "Cebolla Dulce", "Orégano"],
+      "pasos": [
+        "Ralla las zanahorias y pica la cebolla dulce.",
+        "Sofríe las verduras con un poco de aceite durante 5 minutos.",
+        "Bate los huevos con orégano y viértelos en la sartén.",
+        "Revuelve constantemente hasta que los huevos estén cuajados."
+      ]
+    },
+    {
+      "id": 7,
+      "titulo": "Pollo al horno con patatas",
+      "tiempo": 40,
+      "dificultad": "Media",
+      "ingredientes": ["Pechuga de Pollo", "Patatas", "Cebolla Dulce", "Orégano", "Aceite de Oliva Virgen Extra"],
+      "pasos": [
+        "Corta las patatas en rodajas gruesas y la pechuga de pollo en trozos grandes.",
+        "Pica la cebolla dulce en trozos.",
+        "Coloca todo en una fuente de horno.",
+        "Riega con aceite de oliva virgen extra y espolvorea orégano.",
+        "Hornea a 200 °C durante 35-40 minutos hasta que el pollo esté hecho y las patatas doradas."
+      ]
+    },
+    {
+      "id": 8,
+      "titulo": "Macarrones con atún",
+      "tiempo": 18,
+      "dificultad": "Fácil",
+      "ingredientes": ["Macarrones", "Atún en lata", "Tomate Frito", "Orégano"],
+      "pasos": [
+        "Cuece los macarrones en agua con sal.",
+        "Escurre y reserva.",
+        "Calienta el tomate frito en una sartén.",
+        "Añade el atún desmenuzado y un toque de orégano.",
+        "Mezcla con los macarrones y sirve caliente."
+      ]
+    },
+    {
+      "id": 9,
+      "titulo": "Pasta con pimiento rojo",
+      "tiempo": 20,
+      "dificultad": "Fácil",
+      "ingredientes": ["Macarrones", "Pimiento Rojo", "Orégano", "Aceite de Oliva Virgen Extra"],
+      "pasos": [
+        "Cuece los macarrones en agua con sal.",
+        "Lava y corta el pimiento rojo en tiras.",
+        "Sofríe el pimiento con aceite de oliva.",
+        "Mezcla con los macarrones cocidos y espolvorea orégano."
+      ]
+    },
+    {
+      "id": 10,
+      "titulo": "Pan tostado con limón",
+      "tiempo": 5,
+      "dificultad": "Muy fácil",
+      "ingredientes": ["Pan Rallado", "Limón", "Aceite de Oliva Virgen Extra"],
+      "pasos": [
+        "Tuesta el pan rallado en una sartén con un poco de aceite.",
+        "Ralla la piel del limón sobre el pan tostado.",
+        "Añade unas gotas de jugo de limón y sirve."
+      ]
+    },
+    {
+      "id": 11,
+      "titulo": "Pollo al limón",
+      "tiempo": 35,
+      "dificultad": "Media",
+      "ingredientes": ["Pechuga de Pollo", "Limón", "Orégano", "Aceite de Oliva Virgen Extra"],
+      "pasos": [
+        "Corta la pechuga de pollo en filetes.",
+        "Exprime el limón y mezcla el jugo con orégano y aceite de oliva.",
+        "Marina el pollo en la mezcla durante 15 minutos.",
+        "Cocina el pollo a la plancha o al horno hasta que esté hecho."
+      ]
+    }
+  ]
 }
